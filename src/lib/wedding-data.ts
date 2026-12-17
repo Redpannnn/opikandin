@@ -7,26 +7,26 @@ export const WEDDING_DATA = {
       fullName: "Taufik hidayat",
       parent: "Putra dari",
       parentNames: "Bapak Uu Suardi & Ibu Sumiyati",
-      photo: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/5.jpeg",
+      photo: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/OPIK.jpg",
     },
     bride: {
       firstName: "Andin",
       fullName: "Andini Sri Wawarni",
       parent: "Putri dari",
       parentNames: "Bapak Dedi & Ibu Siti Maryam",
-      photo: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/6.jpeg",
+      photo: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/ANDIN.jpg",
     },
   },
   // Foto besar di slide sambutan (slide 2, setelah undangan dibuka).
   mainPhoto: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/4.jpeg",
+  // Musik latar (mulai otomatis saat undangan dibuka).
+  music: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/janjisuci.mp3",
   event: {
     // Countdown diarahkan ke mulai acara Akad (Jum'at, 8 Januari 2027, 09.00 WIB).
     date: new Date("2027-01-08T09:00:00+07:00"),
     // Tanggal utama undangan = tanggal Resepsi (dipakai di cover & slide sambutan).
     dayName: "Sabtu",
     dateStr: "9 Januari 2027",
-    // Link Google Maps untuk tombol "Lihat Lokasi" (dipakai di Akad & Resepsi).
-    mapsUrl: "https://maps.app.goo.gl/5LHRMusnhve5dWzS6",
     akad: {
       dayName: "Jum'at",
       dateStr: "8 Januari 2027",

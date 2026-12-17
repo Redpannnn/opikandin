@@ -28,7 +28,7 @@ type Guest = {
 function buildWaMessage(name: string, link: string): string {
   return `Assalamualaikum Wr. Wb.
 
-Dengan memohon Rahmat Dan Ridha Allah SWT, Dan tanpa mengurangi rasa hormat kami, melalui media sosial ini, kami "Indi & Hendrik" mengundang Bapak/Ibu/Sdr/i ${name} untuk hadir di acara pernikahan kami.
+Dengan memohon Rahmat Dan Ridha Allah SWT, Dan tanpa mengurangi rasa hormat kami, melalui media sosial ini, kami "Andin & Opik" mengundang Bapak/Ibu/Sdr/i ${name} untuk hadir di acara pernikahan kami.
 
 Silakan buka undangan digital kami:
 ${link}

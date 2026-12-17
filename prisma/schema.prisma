@@ -1,0 +1,30 @@
+// Schema disamakan dengan github.com/Redpannnn/NGUNDUH-MANTU:
+//   • Rsvp  — konfirmasi kehadiran + ucapan (message). attendance: "hadir" | "tidak" | "ragu"
+//   • Guest — daftar tamu dengan code unik (dipakai link personal ?to=<code>)
+// Produksi (Vercel): DATABASE_URL=libsql://... + DATABASE_AUTH_TOKEN (Turso).
+// Lokal (dev): DATABASE_URL=file:../db/custom.db (di-resolve dari folder prisma/).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Rsvp {
+  id         String   @id @default(cuid())
+  name       String
+  attendance String // "hadir" | "tidak" | "ragu"
+  count      Int      @default(1)
+  message    String?
+  createdAt  DateTime @default(now())
+}
+
+model Guest {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  createdAt DateTime @default(now())
+}

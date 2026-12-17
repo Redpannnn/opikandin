@@ -14,7 +14,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Instagram,
   Copy,
   Check,
   Loader2,
@@ -183,7 +182,7 @@ function CoverPage({ onOpen }: { onOpen: () => void }) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 0.8 }}
           >
-            {/* Satu baris penuh: "Selasa, 8 Desember 2026" (muat di phone & desktop) */}
+            {/* Satu baris penuh: "Sabtu, 9 Januari 2027" (muat di phone & desktop) */}
             <div className="flex items-center justify-center gap-3">
               <span className="hidden h-px w-10 bg-black/20 sm:block" />
               <p className="section-label whitespace-nowrap text-[11px] tracking-[0.18em] text-black/65 sm:text-[12px] sm:tracking-[0.3em]">
@@ -373,8 +372,8 @@ function CoupleSection() {
             <div className="relative">
               <div className="w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-[#8B6F47]/20 mb-4">
                 <img
-                  src="/images/wedding/bride-photo2.jpg"
-                  alt="Indi"
+                  src={WEDDING_DATA.couple.bride.photo}
+                  alt={WEDDING_DATA.couple.bride.firstName}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -389,18 +388,6 @@ function CoupleSection() {
                 <br />
                 {WEDDING_DATA.couple.bride.parentNames}
               </p>
-              <div className="mt-6 flex justify-center">
-                <a
-                  target="_blank"
-                  href={WEDDING_DATA.couple.bride.instagram}
-                  className="group inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 shadow-sm transition hover:scale-[1.04]"
-                >
-                  <Instagram className="w-4 h-4 text-[#1F2937]" />
-                  <span className="text-[11px] tracking-[0.22em] uppercase text-[#1F2937]/70">
-                    Instagram
-                  </span>
-                </a>
-              </div>
             </div>
           </motion.div>
 
@@ -417,8 +404,8 @@ function CoupleSection() {
             <div className="relative">
               <div className="w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-[#8B6F47]/20 mb-4">
                 <img
-                  src="/images/wedding/groom-photo2.jpg"
-                  alt="Hendrik"
+                  src={WEDDING_DATA.couple.groom.photo}
+                  alt={WEDDING_DATA.couple.groom.firstName}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -433,18 +420,6 @@ function CoupleSection() {
                 <br />
                 {WEDDING_DATA.couple.groom.parentNames}
               </p>
-              <div className="mt-6 flex justify-center">
-                <a
-                  target="_blank"
-                  href={WEDDING_DATA.couple.groom.instagram}
-                  className="group inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 shadow-sm transition hover:scale-[1.04]"
-                >
-                  <Instagram className="w-4 h-4 text-[#1F2937]" />
-                  <span className="text-[11px] tracking-[0.22em] uppercase text-[#1F2937]/70">
-                    Instagram
-                  </span>
-                </a>
-              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -479,7 +454,7 @@ function EventSection() {
             <div className="mt-4 space-y-2">
               <div className="flex items-center justify-center gap-2 text-[13px] text-black/70">
                 <Calendar className="w-4 h-4 text-[#8B6F47]" />
-                <span>{WEDDING_DATA.event.dayName}, {WEDDING_DATA.event.dateStr}</span>
+                <span>{WEDDING_DATA.event.akad.dayName}, {WEDDING_DATA.event.akad.dateStr}</span>
               </div>
               <div className="flex items-center justify-center gap-2 text-[13px] text-black/70">
                 <Clock className="w-4 h-4 text-[#8B6F47]" />
@@ -630,6 +605,59 @@ function CountdownSection() {
               {WEDDING_DATA.couple.groom.firstName}
             </p>
           </div>
+        </motion.div>
+      </div>
+    </AnimatedSection>
+  );
+}
+
+// ==================== LOVE STORY SECTION ====================
+function LoveStorySection() {
+  const story = WEDDING_DATA.loveStory;
+
+  return (
+    <AnimatedSection className="relative w-full py-20 px-6 overflow-hidden">
+      <div className="absolute inset-0 bg-warm-gradient" />
+      <div className="absolute inset-0 opacity-80 bg-radial-overlay" />
+
+      <div className="relative mx-auto w-full max-w-[560px]">
+        <motion.div variants={fadeInUp} className="text-center">
+          <SectionLabel>{story.label}</SectionLabel>
+          <p className="heading-serif mt-6 text-[32px] sm:text-[36px] leading-[1.12] font-light">
+            {story.title}
+          </p>
+          <SectionDivider />
+        </motion.div>
+
+        <motion.div
+          variants={staggerContainer}
+          className="mt-10 flex flex-col gap-6"
+        >
+          {story.items.map((item, index) => (
+            <motion.div
+              key={index}
+              variants={fadeInUp}
+              className="glass-card rounded-[24px] p-7 text-left"
+            >
+              <div className="flex items-center gap-3">
+                <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#8B6F47]/10">
+                  <Heart className="w-4 h-4 text-[#8B6F47]" />
+                </div>
+                <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#8B6F47]">
+                  {item.title}
+                </p>
+              </div>
+              <p className="mt-4 text-[13px] leading-7 text-black/70 font-light">
+                {item.text}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <motion.div variants={fadeInUp} className="mt-10 text-center">
+          <p className="heading-serif text-[16px] sm:text-[18px] leading-8 text-black/60 font-light italic">
+            &ldquo;{story.quote}&rdquo;
+          </p>
         </motion.div>
       </div>
     </AnimatedSection>
@@ -1136,7 +1164,8 @@ function FooterSection() {
         <div className="flex items-center justify-center gap-3">
           <span className="h-px w-8 bg-white/20" />
           <p className="heading-serif text-[20px] text-white font-light">
-            I &amp; H
+            {WEDDING_DATA.couple.bride.firstName.charAt(0)} &amp;{" "}
+            {WEDDING_DATA.couple.groom.firstName.charAt(0)}
           </p>
           <span className="h-px w-8 bg-white/20" />
         </div>
@@ -1278,8 +1307,8 @@ export default function WeddingPage() {
               >
                 <div className="img-deco-border rounded-2xl overflow-hidden">
                   <img
-                    src="/images/wedding/main-couple.webp"
-                    alt="Indi & Hendrik"
+                    src={WEDDING_DATA.mainPhoto}
+                    alt={`${WEDDING_DATA.couple.bride.firstName} & ${WEDDING_DATA.couple.groom.firstName}`}
                     className="w-full h-auto object-cover rounded-xl"
                   />
                 </div>
@@ -1291,6 +1320,7 @@ export default function WeddingPage() {
           <CoupleSection />
           <EventSection />
           <CountdownSection />
+          <LoveStorySection />
           <GallerySection />
           <GiftSection />
           <RsvpWishesSection />

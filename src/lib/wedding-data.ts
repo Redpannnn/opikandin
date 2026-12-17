@@ -75,7 +75,7 @@ export const WEDDING_DATA = {
         text: "Tepat satu tahun setelah kami berkomitmen, dia datang bersama keluarganya untuk bertemu keluargaku. Dengan penuh ketulusan, dia melamarku dan kami bersama-sama menentukan tanggal pernikahan.",
       },
       {
-        title: "31 Desember 2026 - Menuju Halal",
+        title: "8 Januari 2027 - Menuju Halal",
         text: "Dan kini, perjalanan itu akan sampai di babak yang paling indah. Kami siap mengikat janji suci, untuk sehidup sesurga, selamanya.",
       },
     ],

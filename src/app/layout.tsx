@@ -18,14 +18,14 @@ const josefin = Josefin_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "The Wedding Of Indi & Hendrik",
-  description: "Selasa, 8 Desember 2026 - Merupakan kebahagiaan dan kehormatan bagi kami, jika Anda berkenan hadir dan memberikan restu kepada kami.",
+  title: "The Wedding Of Andin & Opik",
+  description: "Sabtu, 9 Januari 2027 - Merupakan kebahagiaan dan kehormatan bagi kami, jika Anda berkenan hadir dan memberikan restu kepada kami.",
   icons: {
     icon: "/images/wedding/floral-bouquet.png",
   },
   openGraph: {
-    title: "The Wedding Of Indi & Hendrik",
-    description: "Selasa, 8 Desember 2026",
+    title: "The Wedding Of Andin & Opik",
+    description: "Sabtu, 9 Januari 2027",
     type: "website",
   },
 };

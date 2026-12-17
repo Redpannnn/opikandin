@@ -280,7 +280,7 @@ function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
     <>
       <audio
         ref={audioRef}
-        src="/audio/Gunslinger.mp3"
+        src={WEDDING_DATA.music}
         loop
         preload="auto"
         className="hidden"
@@ -468,15 +468,6 @@ function EventSection() {
                 </div>
               </div>
             </div>
-            <a
-              href={WEDDING_DATA.event.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#8B6F47]/30 bg-white/70 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8B6F47] shadow-sm transition hover:scale-[1.04] hover:bg-[#8B6F47] hover:text-white"
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              Lihat Lokasi
-            </a>
           </motion.div>
 
           {/* Resepsi */}
@@ -502,15 +493,6 @@ function EventSection() {
                 </div>
               </div>
             </div>
-            <a
-              href={WEDDING_DATA.event.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#8B6F47]/30 bg-white/70 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8B6F47] shadow-sm transition hover:scale-[1.04] hover:bg-[#8B6F47] hover:text-white"
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              Lihat Lokasi
-            </a>
           </motion.div>
         </motion.div>
 
@@ -706,24 +688,21 @@ function GallerySection() {
           <SectionDivider />
         </motion.div>
 
-        {/* Preview besar dengan panah next/previous */}
+        {/* Preview besar dengan panah next/previous — rasio asli foto, tidak di-crop */}
         <motion.div
           variants={scaleIn}
-          className="group relative mt-10 aspect-[4/5] cursor-pointer overflow-hidden rounded-[26px]"
+          className="group relative mt-10 cursor-pointer overflow-hidden rounded-[26px]"
           onClick={() => setLightbox(active)}
         >
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={active}
-              src={WEDDING_DATA.gallery[active]}
-              alt={`Preview foto ${active + 1}`}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </AnimatePresence>
+          <motion.img
+            key={active}
+            src={WEDDING_DATA.gallery[active]}
+            alt={`Preview foto ${active + 1}`}
+            initial={{ opacity: 0, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="block h-auto w-full"
+          />
           <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15" />
           <button
             type="button"
